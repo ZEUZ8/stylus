@@ -95,7 +95,9 @@ export default function Home() {
             </span>
 
             <h1 className="mt-6 text-4xl leading-[1.05] font-extrabold text-balance sm:text-5xl lg:text-6xl xl:text-7xl">
-              Learning That Shapes{" "}
+              Strong{" "}
+              <br />
+              Foundation <br />
               <span className="text-gradient-brand">Bright Futures.</span>
             </h1>
 
@@ -163,9 +165,9 @@ export default function Home() {
       {/* <StatsSection /> */}
       <AboutSection />
       <CourseSection />
-      <ReelsSection />
+      {/* <ReelsSection /> */}
       <Testimonials />
-      <TrustSection />
+      {/* <TrustSection /> */}
       <ContactSection />
       <SiteFooter />
     </>

@@ -145,7 +145,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/buttons";
@@ -183,6 +183,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
+  const menuRef = useRef(null);
+  const toggleRef = useRef(null);
+
   const onSectionClick = useSectionScroll();
 
   useEffect(() => {
@@ -197,13 +200,44 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the mobile menu on outside tap/click or Escape. Listeners exist only while open.
+  useEffect(() => {
+    if (!open) return;
+
+    const onPointerDown = (event) => {
+      const target = event.target;
+      if (menuRef.current?.contains(target)) return;
+      if (toggleRef.current?.contains(target)) return;
+      setOpen(false);
+    };
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        scrolled
-          ? "border-b border-border/70 bg-background/85 backdrop-blur-xl shadow-soft"
-          : "border-b border-transparent bg-transparent",
+        "fixed inset-x-0 top-0 z-[100] transition-all duration-500",
+        open
+          ? // Mobile menu open: solid header regardless of scroll, applied instantly
+            // (no fade) so the bar never shows the hero through it.
+            "border-b border-border/70 bg-background shadow-soft transition-none"
+          : scrolled
+            ? "border-b border-border/70 bg-background/85 backdrop-blur-xl shadow-soft"
+            : "border-b border-transparent bg-transparent",
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 sm:h-20 sm:px-8">
@@ -242,6 +276,7 @@ export default function Navbar() {
           </Button>
 
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
@@ -257,9 +292,10 @@ export default function Navbar() {
       {/* Mobile Navigation */}
       {open ? (
         <nav
+          ref={menuRef}
           id="mobile-nav"
           aria-label="Mobile"
-          className="border-t border-border bg-background/95 px-5 pb-6 pt-2 backdrop-blur-xl lg:hidden"
+          className="relative border-t border-border bg-background px-5 pb-6 pt-2 lg:hidden"
         >
           <ul className="flex flex-col">
             {NAV_LINKS.map((link) => (
