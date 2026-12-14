@@ -1,8 +1,8 @@
 "use client";
 
 import {
+  CalendarClock,
   CheckCircle2,
-  HeartHandshake,
   ShieldCheck,
   Target,
 } from "lucide-react";
@@ -13,17 +13,17 @@ const PILLARS = [
   {
     icon: Target,
     title: "Personalized Learning Plans",
-    body: "Every student starts with a diagnostic session so lessons target the exact gaps holding them back.",
+    body: "Every student starts with a free demo class, so we know where they stand and plan lessons around what they actually need.",
   },
   {
     icon: ShieldCheck,
-    title: "Rigorously Vetted Tutors",
-    body: "Subject tests, teaching demos and background checks — only the top 4% of applicants join Stylus.",
+    title: "Experienced Tutors",
+    body: "Tutors who teach one student at a time, matched to your child's subject and level.",
   },
   {
-    icon: HeartHandshake,
-    title: "Parents Stay In The Loop",
-    body: "Clear progress reports after every four lessons, plus a dedicated academic advisor on call.",
+    icon: CalendarClock,
+    title: "Flexible Scheduling",
+    body: "Parents choose the days and timings, and the course runs as long as your child needs. No fixed batches, no fixed duration.",
   },
 ];
 
@@ -56,15 +56,14 @@ export default function AboutSection() {
               id="about-heading"
               className="mt-4 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl"
             >
-              Tutoring built around the student, not the syllabus.
+              Foundation is everything.
             </h2>
 
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              Stylus began with a simple observation: students don't struggle
-              because they aren't capable — they struggle because classrooms
-              move faster than understanding. We pair every learner with an
-              educator who teaches at their pace, in their language, with
-              measurable checkpoints along the way.
+              How a child thinks, solves problems and copes with high school
+              depends on how they were taught when they were small. At Stylus,
+              every student learns one-to-one, at their own pace, so gaps get
+              fixed before they grow.
             </p>
 
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">

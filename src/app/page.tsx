@@ -102,10 +102,10 @@ export default function Home() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Stylus provides personalized online tutoring for school students,
-              college students, and competitive exam aspirants through
-              experienced educators and interactive live classes designed to
-              help every learner reach their full potential.
+              Everything a child becomes starts with how they learn in the
+              early years. Stylus gives every student, from KG to PG,
+              one-to-one online classes that build that foundation, right from
+              home.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
